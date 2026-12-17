@@ -1,6 +1,6 @@
 from app.models.users import Users
 from app.models.expenses import Expenses
-from app.schemas.users import UserSchema, UserOutSchema, UserCreateResponse, UserLoginSchema
+from app.schemas.users import UserSchema, UserOutSchema, UserCreateResponse, UserLoginSchema, Token
 from app.database import get_db
 from fastapi import Depends, HTTPException, APIRouter
 from sqlalchemy.orm import Session
@@ -54,7 +54,7 @@ def login(form_data: OAuth2PasswordRequestForm = Depends() ,db: Session = Depend
         "sub" : str(user.id)
     })
 
-    return{
-        "access_token" : token,
-        "token_type" : "bearer"
-    }
+    return Token(
+        access_token=token,
+        token_type="bearer"
+    )
