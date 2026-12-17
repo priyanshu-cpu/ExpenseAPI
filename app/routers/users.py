@@ -1,6 +1,6 @@
 from app.models.users import Users
 from app.models.expenses import Expenses
-from app.schemas.users import UserSchema, UserOutSchema, UserCreateResponse, UserLoginSchema, Token
+from app.schemas.users import UserSchema, UserCreateResponse, Token
 from app.database import get_db
 from fastapi import Depends, HTTPException, APIRouter
 from sqlalchemy.orm import Session

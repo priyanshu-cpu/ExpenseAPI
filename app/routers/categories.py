@@ -4,7 +4,7 @@ from app.schemas.expenses import CategoryBase, CategoryOut, CategoryCreateRespon
 from fastapi import Depends, HTTPException, APIRouter
 from sqlalchemy.orm import Session
 from app.database import get_db
-from app.utils.security import get_current_user, verify_token
+from app.utils.security import get_current_user
 
 
 router = APIRouter(prefix="/category")
